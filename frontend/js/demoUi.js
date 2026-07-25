@@ -1,4 +1,4 @@
-import { applyPreparedMove, getSuggestionState, isPassedField } from './gameRules.js';
+import { applyPreparedMove, findDestinationGroups, fullPlayerState, getSuggestionState, isPassedField } from './gameRules.js';
 import { setPanel } from './ui.js';
 
 const TUTORIAL_MESSAGES = [
@@ -100,7 +100,15 @@ export class DemoUi {
           : applyPreparedMove(this.state[player], moves[nextCursor], player, { obstacles: this.demo.obstacles });
       } else {
         const raw = nextCursor >= 0 ? this.demo.rawMoves[player]?.[nextCursor] : [];
-        this.state[player] = stateFromRaw(raw || [], player);
+        const target = stateFromRaw(raw || [], player);
+        const currentFields = fullPlayerState(this.state[player].active, this.state[player].passed);
+        const targetFields = fullPlayerState(target.active, target.passed);
+        const source = subtractMultiset(currentFields, targetFields);
+        const destination = subtractMultiset(targetFields, currentFields);
+        if (source.length && destination.length) {
+          await this.board.animateTurn({ source, destination, player });
+        }
+        this.state[player] = target;
       }
       this.paint();
       this.updateCounter(player);
@@ -150,14 +158,17 @@ export class DemoUi {
     }
 
     if (move.length) {
-      const destination = Number(move[move.length - 1]);
+      const destinationField = Number(move[move.length - 1]);
       const suggestions = getSuggestionState(selected, {
         obstacles: this.demo.obstacles,
         active: state.active
       });
-      this.showPointer(destination);
+      this.showPointer(destinationField);
       this.board.setInteraction({ selected, suggestions: suggestions.fields, player });
       await wait(this.demo.replay ? 300 : 400);
+      const destination = findDestinationGroups(suggestions, destinationField)[0];
+      this.board.setInteraction();
+      if (destination) await this.board.animateTurn({ source: selected, destination, player });
     }
 
     this.board.setInteraction();
@@ -234,6 +245,17 @@ function stateFromRaw(raw, player) {
     else active.push(field);
   }
   return { active, passed };
+}
+
+function subtractMultiset(left, right) {
+  const remaining = new Map();
+  for (const value of right.map(Number)) remaining.set(value, (remaining.get(value) || 0) + 1);
+  return left.map(Number).filter((value) => {
+    const count = remaining.get(value) || 0;
+    if (!count) return true;
+    remaining.set(value, count - 1);
+    return false;
+  });
 }
 
 function wait(milliseconds) {

@@ -10,6 +10,14 @@
   cursor: pointer;
 }
 
+#board {
+  overflow: visible;
+}
+
+.turn-overlay {
+  pointer-events: none;
+}
+
 .field.is-obstacle {
   cursor: not-allowed;
 }

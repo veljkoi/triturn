@@ -167,8 +167,14 @@ export class GameUi {
     this.clearAmbiguousFlash();
     this.phase = 'busy';
     this.stopTimer();
+    const moving = [...this.selected];
     const previousPassed = this.states.a.passed.length;
-    this.states.a = applyMove(this.states.a, this.selected, destination, 'a');
+    this.selected = [];
+    this.suggestions = emptySuggestions();
+    this.board.setInteraction();
+    await this.board.animateTurn({ source: moving, destination, player: 'a' });
+    if (token !== this.operation) return;
+    this.states.a = applyMove(this.states.a, moving, destination, 'a');
     this.playerMoves++;
     this.points = previewPoints({
       level: this.level,
@@ -176,8 +182,6 @@ export class GameUi {
       moves: this.playerMoves,
       step: this.step
     });
-    this.selected = [];
-    this.suggestions = emptySuggestions();
     this.paintStates();
     this.updateMeters();
 
@@ -262,7 +266,15 @@ export class GameUi {
         await wait(COMPUTER_STEP_TIME);
         if (token !== this.operation) return;
       }
-      await wait(COMPUTER_STEP_TIME);
+      const source = move.slice(0, -1).map(Number);
+      const destinationField = Number(move[move.length - 1]);
+      const suggestions = getSuggestionState(source, { obstacles: this.obstacles, active: before.active });
+      const destination = findDestinationGroups(suggestions, destinationField)[0];
+      this.board.setInteraction();
+      if (destination) {
+        const animated = await this.board.animateTurn({ source, destination, player: 'b' });
+        if (!animated) await wait(COMPUTER_STEP_TIME);
+      }
       if (token !== this.operation) return;
     }
 
