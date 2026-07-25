@@ -1,0 +1,88 @@
+/* Minimal state hooks for the ES-module frontend on top of the legacy styles. */
+.navbar-link.hidden,
+.docs-section.hidden,
+.slide-box.hidden,
+.hidden {
+  display: none !important;
+}
+
+.field {
+  cursor: pointer;
+}
+
+.field.is-obstacle {
+  cursor: not-allowed;
+}
+
+.game-box:not(.hidden),
+.demo-box:not(.hidden),
+.game-box:not(.hidden) .points-box {
+  display: block;
+}
+
+.dir.is-visible {
+  display: block;
+}
+
+.demo-notes.is-visible,
+.demo-notes.is-visible .demo-note:not(.hidden) {
+  display: block;
+}
+
+#demo-select-button.is-demo-click {
+  color: #333;
+  border-color: #888;
+  outline: 0;
+}
+
+#player-moves,
+#computer-moves {
+  display: inline-block;
+  width: 2rem;
+  font-size: 2rem;
+}
+
+#player-moves,
+#timer {
+  color: #880000;
+}
+
+#computer-moves {
+  color: #000088;
+}
+
+.data-table td.numeric,
+.data-table th.numeric {
+  text-align: right;
+}
+
+.data-table tr.current {
+  color: #FF0000;
+}
+
+.button-box.is-replay > .two.columns,
+.button-box.is-selection-complete > .two.columns {
+  display: none;
+}
+
+.button-box.is-replay > .eight.columns,
+.button-box.is-selection-complete > .eight.columns {
+  float: none;
+  width: 100%;
+  margin-left: 0;
+  text-align: center;
+}
+
+.message.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  z-index: 99;
+  width: min(720px, 100vw);
+  transform: translateX(-50%);
+}
+
+#pointer {
+  position: absolute;
+  display: none;
+}

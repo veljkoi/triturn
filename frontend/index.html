@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Triturn</title>
+    <meta name="description" content="Online puzzle game of higher skill and strategy. Join 5 triangles into various geometric shapes and move them by turning them over their edges. Play now.">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="//fonts.googleapis.com/css?family=Raleway:400,300,600" rel="stylesheet" type="text/css">
+    <link rel="stylesheet" href="/css/normalize.css">
+    <link rel="stylesheet" href="/css/skeleton.css">
+    <link rel="stylesheet" href="/css/custom.css">
+    <link rel="stylesheet" href="/css/app.css">
+    <link rel="icon" type="image/png" href="/images/favicon-32x32.png" sizes="32x32">
+  </head>
+  <body class="code-snippets-visible">
+    <div class="container">
+      <section class="header">
+        <h2 class="title"><img src="/images/logo_simple.png" alt="Triturn" height="52" width="52">Triturn</h2>
+      </section>
+
+      <div class="navbar-spacer"></div>
+      <nav class="navbar">
+        <div class="container">
+          <ul class="navbar-list">
+            <li class="navbar-item"><a class="navbar-link anchor" href="#table">Table</a></li>
+            <li class="navbar-item"><a class="navbar-link anchor" href="#history" data-auth-link>History</a></li>
+            <li class="navbar-item"><a class="navbar-link anchor" href="#standings">Standings</a></li>
+            <li class="navbar-item"><a class="navbar-link anchor" href="#login" data-account-link>Login</a></li>
+          </ul>
+        </div>
+      </nav>
+
+      <div class="docs-section" id="table">
+        <div class="dirs">
+          <div class="dir start" data-dir="start"><span class="blink">SELECT 5 TRIANGLES</span> AND THEN CLICK ON SELECT BUTTON</div>
+          <div class="dir move" data-dir="move"> &gt;&gt;&gt; MOVE &gt;&gt;&gt; </div>
+          <div class="dir comp" data-dir="comp"> &lt;&lt;&lt; COMPUTER &lt;&lt;&lt; </div>
+          <div class="dir end" data-dir="end"></div>
+          <div class="message table hidden"></div>
+        </div>
+
+        <div class="demo-notes">
+          <div class="demo-note"></div>
+          <div class="note left"></div>
+          <div class="note right"></div>
+        </div>
+
+        <svg id="board"  width="720" height="300" viewBox="0 0 720 300" role="img" aria-label="Triturn board"></svg>
+
+        <div class="slide-box play-box" data-panel="play">
+          <div class="row">
+            <div class="ten columns">
+              <select id="level"></select>
+              <button type="button" id="play-button">play</button>
+            </div>
+            <div class="two columns td-right">
+              <button type="button" id="demo-button">demo</button>
+            </div>
+          </div>
+          <p id="play-help"></p>
+        </div>
+
+        <div class="slide-box game-box hidden" data-panel="game">
+          <div class="row top-box">
+            <div class="two columns">
+              <button type="button" class="select-button" id="submit-move-button">select</button>
+            </div>
+            <div class="three columns centered timer-box">
+              TIMER <span id="timer">60</span> sec
+            </div>
+            <div class="two columns centered move-box">
+              <span id="player-moves">0</span>
+              MOVES
+              <span id="computer-moves">0</span>
+            </div>
+            <div class="three columns centered points-box">
+              POINTS:
+              <span id="points" class="points">0</span>
+              /
+              <span id="max-points" class="max-points">0</span>
+            </div>
+            <div class="two columns td-right">
+              <button type="button" class="quit-button" id="quit-button">quit</button>
+            </div>
+          </div>
+          <div class="row">
+            <div class="ten columns info" id="game-info"></div>
+            <div class="two columns td-right">
+              <a class="play-demo hidden" href="#table" id="play-demo-link">play/demo</a>
+            </div>
+          </div>
+          <p></p>
+        </div>
+
+        <div class="slide-box demo-box hidden" data-panel="demo">
+          <div class="row button-box" id="demo-controls">
+            <div class="two columns">
+              <button type="button" class="select-button" id="demo-select-button">select</button><span> </span>
+            </div>
+            <div class="eight columns centered">
+              <button type="button" class="red" id="demo-back-a">&lt;&lt;</button>
+              <span id="demo-counter-a">0</span>
+              <button type="button" class="red" id="demo-forward-a">&gt;&gt;</button>
+              <span class="b-box replay-only">
+                <button type="button" class="blue" id="demo-back-b">&lt;&lt;</button>
+                <span id="demo-counter-b">0</span>
+                <button type="button" class="blue" id="demo-forward-b">&gt;&gt;</button>
+              </span>
+            </div>
+            <div class="two columns"></div>
+          </div>
+          <div class="row">
+            <div class="ten columns info" id="demo-info"></div>
+            <div class="two columns td-right">
+              <a href="#table" id="return-play-button">play/demo</a>
+            </div>
+          </div>
+          <p></p>
+        </div>
+      </div>
+
+      <div class="docs-section hidden" id="history" data-auth-section>
+        <h6 class="docs-header">History</h6>
+        <div id="history-list" class="played-list"></div>
+      </div>
+
+      <div class="docs-section" id="standings">
+        <h6 class="docs-header">Standings</h6>
+        <div id="standings-list" class="players"></div>
+      </div>
+
+      <div class="docs-section" id="login">
+        <h6 class="docs-header">Login</h6>
+        <form id="login-form" class="login-box" novalidate>
+          <div class="row">
+            <div class="six columns"><input type="text" class="u-full-width" name="username" placeholder="username" autocomplete="username" tabindex="201" required></div>
+            <div class="six columns"><input type="password" class="u-full-width" name="password" placeholder="password" autocomplete="current-password" tabindex="202" required></div>
+          </div>
+          <input type="submit" class="button" value="login" tabindex="203">
+        </form>
+        <a class="anchor" href="#register" id="register-link">register</a>
+      </div>
+
+      <div class="docs-section hidden" id="register">
+        <h6 class="docs-header">Register</h6>
+        <form id="register-form" class="register-box" novalidate>
+          <div class="row">
+            <div class="six columns"><input type="text" class="u-full-width" name="username" placeholder="username" autocomplete="username" tabindex="301" maxlength="255" required></div>
+            <div class="six columns"><input type="password" class="u-full-width" name="password" placeholder="password" autocomplete="new-password" tabindex="302" required></div>
+          </div>
+          <div class="row">
+            <div class="six columns"><input type="email" class="u-full-width" name="email" placeholder="email" autocomplete="email" tabindex="304"></div>
+            <div class="six columns"><input type="password" class="u-full-width" name="repeatPassword" placeholder="repeat password" autocomplete="new-password" tabindex="303" required></div>
+          </div>
+          <input type="submit" id="register-submit" class="button" value="register" tabindex="305">
+          <p>Email is optional and if entered will be used only for retrieving forgotten password.</p>
+        </form>
+      </div>
+
+      <div class="docs-section hidden" id="profile" data-auth-section>
+        <h6 class="docs-header">Profile</h6>
+        <form id="profile-form" novalidate>
+          <div class="row">
+            <div class="six columns"><input type="text" class="u-full-width" name="username" placeholder="username" autocomplete="username" tabindex="101" maxlength="255" required></div>
+            <div class="six columns"><input type="password" class="u-full-width" name="password" placeholder="password" autocomplete="new-password" tabindex="102"></div>
+          </div>
+          <div class="row">
+            <div class="six columns"><input type="email" class="u-full-width" name="email" placeholder="email" autocomplete="email" tabindex="104"></div>
+            <div class="six columns"><input type="password" class="u-full-width" name="repeatPassword" placeholder="repeat new password" autocomplete="new-password" tabindex="103"></div>
+          </div>
+          <input type="submit" class="button" value="edit" tabindex="105">
+        </form>
+        <button type="button" id="logout-button" tabindex="106">logout</button>
+      </div>
+    </div>
+
+    <img src="/images/cursor.png" id="pointer" alt="">
+    <div id="toast" class="message toast hidden" role="status" aria-live="polite"></div>
+    <script type="module" src="/js/app.js"></script>
+  </body>
+</html>
