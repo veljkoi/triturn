@@ -1,0 +1,8 @@
+.git
+.agents
+.codex
+backend/node_modules
+node_modules
+npm-debug.log
+Dockerfile
+docker-compose.yml
